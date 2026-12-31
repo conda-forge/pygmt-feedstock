@@ -1,9 +1,9 @@
 schema_version: 1
 
 context:
-  python_min: "3.12"
+  python_min: "3.13"
   name: pygmt
-  version: "0.19.0"
+  version: "0.20.0"
 
 package:
   name: ${{ name|lower }}
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: e1f3404fc97f421038d32ecfd726381f539e93e4eed6d39f131511edd2424c0e
+  sha256: c0ef63d98643affc964a0161a1046db3347cab083d37d92f44a6ab8355d09778
 
 build:
   number: 0
@@ -22,23 +22,25 @@ requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - setuptools >=77
-    - setuptools_scm >=6.2
+    - setuptools >=80
+    - setuptools_scm >=10.0.4
     - toml
   run:
     - gmt >=6.5.0,<7.0
-    - numpy >=2.1
+    - numpy >=2.3
     - packaging >=24.2
     - pandas >=2.3
     - python >=${{ python_min }}
-    - xarray >=2024.7
+    - xarray >=2025.1
 
 tests:
   - python:
       imports:
         - pygmt
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version: 
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - python ${{ python_min }}.*
